@@ -1,39 +1,37 @@
-# 22. Работа с сетью в стиле C# (`HttpClient`, `HTTPS`, `TcpListener`, `TcpClient`)
+# 22. Работа с сетью (`HttpClient`, `HTTPS`, `TcpListener`, `UdpClient`, `json_get`)
 
-В Vira встроены нативные HTTP/HTTPS и TCP-классы в стиле `System.Net.Http` и `System.Net.Sockets`:
-- Работает по **HTTP и HTTPS (`https://`)** через динамическую загрузку системного `libssl.so.3` (SNI поддерживается автоматически).
-- Обычные программы без сети не зависят от OpenSSL и собираются за **~10–14 мс**.
+В Vira встроен полноценный сетевой стек в стиле C# (`System.Net.Http` + `System.Net.Sockets`) с нативным **HTTPS**, декодированием **`Transfer-Encoding: chunked`**, **таймаутами**, **UDP** и **JSON-экстрактором `json_get`**.
 
 ---
 
-## `HttpClient` и `HttpResponse` (например, OpenRouter API)
+## Запрос к OpenRouter API в 5 строк
 
 ```csharp
-HttpClient client = new HttpClient()
-client.set_header("Authorization", "Bearer sk-or-v1-ТВОЙ_КЛЮЧ")
-client.set_header("Content-Type", "application/json")
+HttpClient ai = new HttpClient()
+ai.set_timeout(15000)
+ai.bearer("sk-or-v1-ТВОЙ_КЛЮЧ")
 
 str payload = "{\"model\":\"openai/gpt-4o-mini\",\"messages\":[{\"role\":\"user\",\"content\":\"Привет!\"}]}"
-HttpResponse res = client.post("https://openrouter.ai/api/v1/chat/completions", payload)
+HttpResponse res = ai.post_json("https://openrouter.ai/api/v1/chat/completions", payload)
 
 if (res.ok) {
-    print(res.body)
+    print(json_get(res.body, "choices.0.message.content"))
 } else {
-    print($"Ошибка HTTP {res.status}: {res.body}")
+    print($"HTTP {res.status}: {res.body}")
 }
 ```
 
 ### Методы `HttpClient` и поля `HttpResponse`
+- `client.bearer(token)` — сразу ставит `Authorization: Bearer <token>` и `Content-Type: application/json`
 - `client.set_header(key, value)` / `client.add_header(key, value)`
-- `client.get(url)` → `HttpResponse`
-- `client.get_string(url)` → `str`
-- `client.post(url, body)` / `client.post_json(url, json)` → `HttpResponse`
-- `client.put(url, body)` / `client.delete(url)` → `HttpResponse`
-- Поля `HttpResponse`: `.status` (`i32`), `.ok` (`bool`, 200..299), `.body` / `.content` (`str`), `.headers` (`str`).
+- `client.set_timeout(ms)` — таймаут на приём/отправку (`SO_RCVTIMEO` / `SO_SNDTIMEO`, по умолчанию `30000` мс)
+- `client.get(url)`, `client.get_string(url)`, `client.post(url, body)`, `client.post_json(url, json)`, `client.put(url, body)`, `client.delete(url)`
+- `HttpResponse`: `.status` (`i32`), `.ok` (`bool`, 200..299), `.body` / `.content` (`str`), `.headers` (`str`)
+- `json_get(json_str, "a.b.0.c")` — быстрое извлечение значений из JSON (объекты и массивы любой вложенности)
 
 ---
 
-## `TcpListener` и `TcpClient` (`System.Net.Sockets`)
+## HTTP-сервер с роутингом на `TcpListener`
 
 ```csharp
 TcpListener srv = new TcpListener(8080)
@@ -41,19 +39,30 @@ srv.start()
 
 while (true) {
     TcpClient cli = srv.accept()
-    str req = cli.recv(4096)
-    http_reply(cli, "<h1>Привет от Vira!</h1>")
+    str raw = cli.recv(4096)
+    str method = http_method(raw)
+    str path = http_path(raw)
+    str body = http_body(raw)
+
+    if (path == "/api") {
+        http_reply_json(cli, "{\"ok\":true}")
+    } else {
+        http_reply(cli, $"<h1>{method} {path}</h1>")
+    }
     cli.close()
 }
 ```
 
-### Клиентское TCP-подключение
-```csharp
-TcpClient cli = new TcpClient("127.0.0.1", 8080)
-cli.send("PING\n")
-str reply = cli.recv(1024)
-print(reply)
-cli.close()
-```
+---
 
-Также доступны быстрые глобальные шорткаты: `http_get(url)`, `http_post(url, body)`, `http_reply(fd, body)`, `tcp_listen(port)`, `tcp_accept(fd)`, `tcp_connect(host, port)`, `tcp_send(fd, msg)`, `tcp_recv(fd, max_bytes)`, `tcp_close(fd)`.
+## `UdpClient`
+
+```csharp
+UdpClient srv = new UdpClient(9000)
+UdpClient cli = new UdpClient()
+cli.send_to("127.0.0.1", 9000, "UDP_PING")
+str msg = srv.recv(1024)
+print(msg)
+cli.close()
+srv.close()
+```
