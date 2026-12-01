@@ -32,3 +32,4 @@
 19. [[Длинная арифметика (bi) и decimal|19-BigInt-and-Decimal]]
 20. [[Сборник практических задач|20-Practice-Projects-and-Tasks]]
 21. [[Архитектура компилятора и бенчмарки vs C++|21-Compiler-Architecture]]
+22. [[Работа с сетью: HTTP и TCP|22-Networking-HTTP-TCP]]

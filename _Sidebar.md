@@ -25,6 +25,7 @@
 - [[17. Async, Thread и lock|17-Async-Threads-Sync]]
 - [[18. Метапрограммирование|18-Metaprogramming-and-Preprocessor]]
 - [[19. BigInt (bi) и decimal|19-BigInt-and-Decimal]]
+- [[22. Сеть: HTTP и TCP|22-Networking-HTTP-TCP]]
 
 ### Практика и устройство
 - [[20. Сборник задач|20-Practice-Projects-and-Tasks]]
