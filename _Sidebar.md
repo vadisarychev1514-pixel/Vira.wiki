@@ -1,4 +1,4 @@
-### C EXTRA & LANG Wiki
+### Vira & LANG Wiki
 - [[Главная|Home]]
 - [[1. История и философия|01-History-and-Philosophy]]
 - [[2. Установка и CLI|02-Installation-and-CLI]]

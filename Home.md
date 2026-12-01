@@ -1,6 +1,6 @@
-# Добро пожаловать в C EXTRA (`.ce`) & LANG CONC (`.lang`) Wiki!
+# Добро пожаловать в Vira (`.va`) & LANG CONC (`.lang`) Wiki!
 
-**C EXTRA (`.ce`)** и **LANG CONC (`.lang`)** — это быстрый компилируемый язык программирования системного и прикладного уровня с **100% self-hosted компилятором** (`langc.lang`) и встроенным бэкендом **LLVM 19 + LLD**.
+**Vira (`.va`)** и **LANG CONC (`.lang`)** — это быстрый компилируемый язык программирования системного и прикладного уровня с **100% self-hosted компилятором** (`langc.lang`) и встроенным бэкендом **LLVM 19 + LLD**.
 
 - **Сборка без зависимостей:** не нужны `clang`, `gcc` или `python` — весь компилятор и линкер в одном бинарнике [`ct`](https://github.com/vadisarychev1514-pixel/C-Extra-Language/tree/CE).
 - **Скорость компиляции:** **~10–12 мс** для небольших программ.
@@ -12,7 +12,7 @@
 ## Быстрая навигация по учебнику (21 глава + задачи)
 
 1. [[История языка и философия|01-History-and-Philosophy]]
-2. [[Установка, CLI и проекты ct.proj|02-Installation-and-CLI]]
+2. [[Установка, CLI и проекты vira.proj|02-Installation-and-CLI]]
 3. [[Первая программа, ввод/вывод и f-строки|03-Hello-World-and-IO]]
 4. [[Типы данных и переменные|04-Types-and-Variables]]
 5. [[Операторы и ветвления (if, switch, match)|05-Operators-and-Control-Flow]]

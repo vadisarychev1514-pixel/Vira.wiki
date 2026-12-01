@@ -5,7 +5,7 @@
 Компилятор на **100% self-hosted** (сам написан на себе в `langc.lang`) и состоит из следующих этапов:
 
 ```text
-.ce / .lang / ct.proj
+.va / .lang / vira.proj
    │
    ▼
 [Preprocessor]       (#define, #if, #ifdef, #include)

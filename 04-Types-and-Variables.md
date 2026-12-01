@@ -24,7 +24,7 @@ i32 main() {
     i64 big = 10000000000;
     double pi = 3.14159;
     char ch = 'A';
-    string title = "C EXTRA";
+    string title = "Vira";
     bool active = true;
 
     var auto_num = 42;

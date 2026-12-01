@@ -44,7 +44,7 @@ i32 main() {
     i32 q; i32 r;
     div_mod(17, 5, out q, out r);
     print(v, q, r, sum_in(3, 4), sum_all(1, 2, 3, 4));
-    greet(name: "C EXTRA");
+    greet(name: "Vira");
     return 0;
 }
 ```

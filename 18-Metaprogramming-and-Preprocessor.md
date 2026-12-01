@@ -30,7 +30,7 @@ i32 main() {
 #define DEBUG_MODE
 
 #if VERSION >= 2
-#define GREETING "C EXTRA v2"
+#define GREETING "Vira v2"
 #else
 #define GREETING "v1"
 #endif
@@ -50,4 +50,4 @@ i32 main() {
 
 1. Используй `get_fields(...)` для вывода всех полей класса `Product(i32 id, str title, double price)`.
 2. Напиши условную компиляцию через `#ifdef PROD` / `#else` / `#endif`.
-3. Вынеси вспомогательную функцию в файл `utils.ce` и подключи его через `#include "utils.ce"`.
+3. Вынеси вспомогательную функцию в файл `utils.va` и подключи его через `#include "utils.va"`.
