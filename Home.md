@@ -1,0 +1,34 @@
+# Добро пожаловать в C EXTRA (`.ce`) & LANG CONC (`.lang`) Wiki!
+
+**C EXTRA (`.ce`)** и **LANG CONC (`.lang`)** — это быстрый компилируемый язык программирования системного и прикладного уровня с **100% self-hosted компилятором** (`langc.lang`) и встроенным бэкендом **LLVM 19 + LLD**.
+
+- **Сборка без зависимостей:** не нужны `clang`, `gcc` или `python` — весь компилятор и линкер в одном бинарнике [`ct`](https://github.com/vadisarychev1514-pixel/C-Extra-Language/tree/CE).
+- **Скорость компиляции:** **~10–12 мс** для небольших программ.
+- **Производительность:** нативные ELF-бинарники (x86_64 / AArch64) на уровне `g++ -O2`.
+- **Удобство:** синтаксис вбирает лучшее из C, C# и Python (f-строки `$"..."`, LINQ, `async`/`await`, `record`, `scope` RAII, `bi` произвольной точности).
+
+---
+
+## Быстрая навигация по учебнику (21 глава + задачи)
+
+1. [[История языка и философия|01-History-and-Philosophy]]
+2. [[Установка, CLI и проекты ct.proj|02-Installation-and-CLI]]
+3. [[Первая программа, ввод/вывод и f-строки|03-Hello-World-and-IO]]
+4. [[Типы данных и переменные|04-Types-and-Variables]]
+5. [[Операторы и ветвления (if, switch, match)|05-Operators-and-Control-Flow]]
+6. [[Циклы и foreach|06-Loops-and-Foreach]]
+7. [[Функции, рекурсия, ref/out/in/params|07-Functions-and-Parameters]]
+8. [[Массивы, строки и словари|08-Arrays-Strings-Dicts]]
+9. [[Указатели, память, scope и unsafe|09-Pointers-and-Memory]]
+10. [[Структуры, enum и union|10-Structs-Enums-Unions]]
+11. [[ООП: классы, конструкторы и наследование|11-OOP-Classes-and-Inheritance]]
+12. [[Интерфейсы, records, свойства init и with|12-Interfaces-Records-Properties]]
+13. [[Перегрузка операторов и пользовательские литералы|13-Operators-and-Literals]]
+14. [[Делегаты, события, лямбды и Nullable|14-Delegates-Events-Nullable]]
+15. [[LINQ, extension-методы и кортежи|15-LINQ-Extensions-Tuples]]
+16. [[Исключения и checked/unchecked|16-Exceptions-and-Checked]]
+17. [[Асинхронность, потоки (Thread) и lock|17-Async-Threads-Sync]]
+18. [[Метапрограммирование, рефлексия и препроцессор|18-Metaprogramming-and-Preprocessor]]
+19. [[Длинная арифметика (bi) и decimal|19-BigInt-and-Decimal]]
+20. [[Сборник практических задач|20-Practice-Projects-and-Tasks]]
+21. [[Архитектура компилятора и бенчмарки vs C++|21-Compiler-Architecture]]
