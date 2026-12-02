@@ -27,6 +27,7 @@
 - [[19. BigInt (bi) и decimal|19-BigInt-and-Decimal]]
 - [[22. Сеть: HTTP и TCP|22-Networking-HTTP-TCP]]
 - [[23. Деструктуризация, модули, defer|23-Modern-Syntax-Destructuring-Modules-Defer]]
+- [[24. Дженерики, Result, std/ и --fast|24-Generics-Result-Stdlib-and-Performance]]
 
 ### Практика и устройство
 - [[20. Сборник задач|20-Practice-Projects-and-Tasks]]

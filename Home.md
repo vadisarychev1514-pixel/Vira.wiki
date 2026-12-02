@@ -2,10 +2,10 @@
 
 **Vira (`.va`)** и **LANG CONC (`.lang`)** — это быстрый компилируемый язык программирования системного и прикладного уровня с **100% self-hosted компилятором** (`langc.lang`) и встроенным бэкендом **LLVM 19 + LLD**.
 
-- **Сборка без зависимостей:** не нужны `clang`, `gcc` или `python` — весь компилятор и линкер в одном бинарнике [`ct`](https://github.com/vadisarychev1514-pixel/C-Extra-Language/tree/CE).
-- **Скорость компиляции:** **~10–12 мс** для небольших программ.
-- **Производительность:** нативные ELF-бинарники (x86_64 / AArch64) на уровне `g++ -O2`.
-- **Удобство:** синтаксис вбирает лучшее из C, C# и Python (f-строки `$"..."`, LINQ, `async`/`await`, `record`, `scope` RAII, `bi` произвольной точности).
+- **Сборка без зависимостей:** не нужны `clang`, `gcc` или `python` — весь компилятор и линкер в одном бинарнике [`vira`](https://github.com/vadisarychev1514-pixel/C-Extra-Language/tree/CE).
+- **Скорость компиляции:** **~8–25 мс** (и **~0–4 мс** с `.vira_cache`).
+- **Производительность:** нативные ELF-бинарники (x86_64 / AArch64) с AVX2/FMA, Bump Arena и развёрткой рекурсии — быстрее `g++ -O3` в серии бенчмарков.
+- **Удобство:** `Result<T, E>` / `?`, дженерики (`Box<T>`, `List<T>`, `Dict<K, V>`), `module`/`pub`, f-строки `$"..."`, `match` с `when`, `defer`, LSP и `vira fmt`.
 
 ---
 
@@ -33,3 +33,5 @@
 20. [[Сборник практических задач|20-Practice-Projects-and-Tasks]]
 21. [[Архитектура компилятора и бенчмарки vs C++|21-Compiler-Architecture]]
 22. [[Работа с сетью: HTTP и TCP|22-Networking-HTTP-TCP]]
+23. [[Деструктуризация, Pattern Matching, Срезы, Модули и Defer|23-Modern-Syntax-Destructuring-Modules-Defer]]
+24. [[Дженерики, Result<T, E>, std/, vira.proj и Турбо-оптимизации|24-Generics-Result-Stdlib-and-Performance]]
