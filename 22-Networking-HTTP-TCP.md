@@ -78,3 +78,12 @@ print(msg)
 cli.close()
 srv.close()
 ```
+
+---
+
+## Полный список низкоуровневых сетевых функций
+
+- **HTTP-сервер**: `http_method(raw)`, `http_path(raw)`, `http_body(raw)`, `http_reply(cli, html)`, `http_reply_json(cli, json)`, `http_reply_status(cli, code, ctype, body)`
+- **Быстрые HTTP-запросы**: `http_get(url)`, `http_post(url, body)`
+- **Сырой TCP**: `tcp_connect(host, port)`, `tcp_listen(port)`, `tcp_accept(srv)`, `tcp_send(fd, data)`, `tcp_recv(fd, max_bytes)`, `tcp_close(fd)`
+- **JSON**: `json_get(json_str, "path.0.key")`
