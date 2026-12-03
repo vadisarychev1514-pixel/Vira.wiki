@@ -35,3 +35,4 @@
 22. [[Работа с сетью: HTTP и TCP|22-Networking-HTTP-TCP]]
 23. [[Деструктуризация, Pattern Matching, Срезы, Модули и Defer|23-Modern-Syntax-Destructuring-Modules-Defer]]
 24. [[Дженерики, Result<T, E>, std/, vira.proj и Турбо-оптимизации|24-Generics-Result-Stdlib-and-Performance]]
+25. [[Беззнаковые целые, extern "C", where-констрейнты, Raw-строки и ADT|25-Unsigned-FFI-Constraints-RawStrings-ADT]]

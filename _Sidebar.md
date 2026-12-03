@@ -28,6 +28,7 @@
 - [[22. Сеть: HTTP и TCP|22-Networking-HTTP-TCP]]
 - [[23. Деструктуризация, модули, defer|23-Modern-Syntax-Destructuring-Modules-Defer]]
 - [[24. Дженерики, Result, std/ и --fast|24-Generics-Result-Stdlib-and-Performance]]
+- [[25. Беззнаковые, FFI, where, Raw и ADT|25-Unsigned-FFI-Constraints-RawStrings-ADT]]
 
 ### Практика и устройство
 - [[20. Сборник задач|20-Practice-Projects-and-Tasks]]
