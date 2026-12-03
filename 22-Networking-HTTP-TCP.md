@@ -55,6 +55,18 @@ while (true) {
 
 ---
 
+## `TcpClient` (прямой TCP-клиент)
+
+```csharp
+TcpClient cli = new TcpClient("127.0.0.1", 8080)
+cli.send("PING\n")
+str reply = cli.recv(1024)
+print(reply)
+cli.close()
+```
+
+---
+
 ## `UdpClient`
 
 ```csharp
