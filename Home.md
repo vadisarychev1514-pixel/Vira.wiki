@@ -3,13 +3,13 @@
 **Vira (`.va`)** и **LANG CONC (`.lang`)** — это быстрый компилируемый язык программирования системного и прикладного уровня с **100% self-hosted компилятором** (`langc.lang`) и встроенным бэкендом **LLVM 19 + LLD**.
 
 - **Сборка без зависимостей:** не нужны `clang`, `gcc` или `python` — весь компилятор и линкер в одном бинарнике [`vira`](https://github.com/vadisarychev1514-pixel/C-Extra-Language/tree/CE).
-- **Скорость компиляции:** **~8–25 мс** (и **~0–4 мс** с `.vira_cache`).
-- **Производительность:** нативные ELF-бинарники (x86_64 / AArch64) с AVX2/FMA, Bump Arena и развёрткой рекурсии — быстрее `g++ -O3` в серии бенчмарков.
+- **Скорость компиляции (честно):** hello — cached ≈ 1–2 мс; программа на 3005 строк — cold 0,76 с, cached 1–3 мс, `check` ≈ 0,39 с (глава 21).
+- **Производительность:** нативные ELF-бинарники (x86_64 / AArch64) с AVX2/FMA, Bump Arena и мемоизацией в `--fast`; бенчмарк `bench20` (19 аспектов, вывод совпадает с C++ 19/19) — глава 21.
 - **Удобство:** `Result<T, E>` / `?`, дженерики (`Box<T>`, `List<T>`, `Dict<K, V>`), `module`/`pub`, f-строки `$"..."`, `match` с `when`, `defer`, LSP и `vira fmt`.
 
 ---
 
-## Быстрая навигация по учебнику (21 глава + задачи)
+## Быстрая навигация по учебнику (28 глав + задачи)
 
 1. [[История языка и философия|01-History-and-Philosophy]]
 2. [[Установка, CLI и проекты vira.proj|02-Installation-and-CLI]]
@@ -36,3 +36,6 @@
 23. [[Деструктуризация, Pattern Matching, Срезы, Модули и Defer|23-Modern-Syntax-Destructuring-Modules-Defer]]
 24. [[Дженерики, Result<T, E>, std/, vira.proj и Турбо-оптимизации|24-Generics-Result-Stdlib-and-Performance]]
 25. [[Беззнаковые целые, extern "C", where-констрейнты, Raw-строки и ADT|25-Unsigned-FFI-Constraints-RawStrings-ADT]]
+26. [[Стандартная прелюдия и импортируемые модули std/|26-Std-Modules-and-Prelude]]
+27. [[Коды ошибок VA, ограничения и инструменты (LSP, book, ноутбук)|27-Error-Codes-Limits-Tooling]]
+28. [[Справочник: прелюдия (1864 функции) и встроенные функции|28-Prelude-Reference]]

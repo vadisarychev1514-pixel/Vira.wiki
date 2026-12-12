@@ -27,13 +27,16 @@ i32 main() {
 
 ## `abstract`, `sealed`, `partial`, анонимные объекты
 
+`abstract`-класс нельзя создать через `new` (ошибка `VA218`), а `sealed`-класс нельзя наследовать (`VA219`). Отдельного синтаксиса абстрактных методов (`void run();`) в языке нет: абстрактный класс задаёт общие поля и обычные методы с телами, а наследники их переопределяют.
+
 ```csharp
-abstract class BasePlugin {
-    void run();
+abstract class BaseItem {
+    i32 kind;
 }
 
-sealed class FinalPlugin : BasePlugin {
-    void run() { print("Running!"); }
+sealed class Leaf : BaseItem {
+    i32 val;
+    Leaf(i32 k, i32 v) { kind = k; val = v; }
 }
 
 partial class Part { i32 a; }
@@ -42,6 +45,14 @@ partial class Part { i32 b; }
 # Анонимный объект
 var anon = new { x = 10, y = 20 };
 print(anon.x + anon.y);
+```
+
+```csharp
+i32 main() {
+    Leaf l = new Leaf(1, 99);
+    print(l.kind, l.val);   # 1 99
+    return 0;
+}
 ```
 
 ---

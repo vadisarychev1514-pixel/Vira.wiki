@@ -33,3 +33,6 @@
 ### Практика и устройство
 - [[20. Сборник задач|20-Practice-Projects-and-Tasks]]
 - [[21. Архитектура и бенчмарки|21-Compiler-Architecture]]
+- [[26. Прелюдия и модули std/|26-Std-Modules-and-Prelude]]
+- [[27. Коды VA, ограничения, LSP и book|27-Error-Codes-Limits-Tooling]]
+- [[28. Справочник прелюдии (1864)|28-Prelude-Reference]]

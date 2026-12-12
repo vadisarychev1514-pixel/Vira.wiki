@@ -2,19 +2,29 @@
 
 ## Перегрузка операторов и индексаторы `this[...]`
 
+Операторы переопределяются **свободными функциями** вне класса: `Тип operator+(Тип a, Тип b) { ... }`. Индексатор `this[idx]` объявляется внутри класса.
+
 ```csharp
 class Vec2 {
     i32 x;
     i32 y;
     Vec2(i32 x, i32 y) { this.x = x; this.y = y; }
 
-    Vec2 operator+(Vec2 a, Vec2 b) {
-        return new Vec2(a.x + b.x, a.y + b.y);
-    }
-
     i32 this[i32 idx] {
         return idx == 0 ? this.x : this.y;
     }
+}
+
+Vec2 operator+(Vec2 a, Vec2 b) {
+    return new Vec2(a.x + b.x, a.y + b.y);
+}
+
+i32 main() {
+    Vec2 v = new Vec2(1, 2);
+    Vec2 w = new Vec2(10, 20);
+    Vec2 s = v + w;
+    print(s.x, s.y, v[1]);   # 11 22 2
+    return 0;
 }
 ```
 
@@ -62,6 +72,6 @@ i32 main() {
 
 ## Задачи
 
-1. Реализуй класс `Complex` с операторами `+` и `-`.
+1. Реализуй класс `Complex` и свободные функции `operator+`/`operator-` для него.
 2. Напиши `implicit operator` из `i32` в `Seconds` и `explicit operator` обратно.
 3. Сделай пользовательские суффиксы `_KB`, `_MB` (для размеров памяти) и выведи `4_MB + 512_KB`.
